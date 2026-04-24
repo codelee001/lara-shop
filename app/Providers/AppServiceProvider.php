@@ -9,6 +9,7 @@ use App\Exceptions\InvalidPaymentSignatureException;
 use App\Exceptions\PluginExecutionException;
 use App\Events\AfterPaymentSuccess;
 use App\Listeners\HandlePromotionOnPayment;
+use App\Services\PluginManager;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Http\Request;
@@ -36,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureExceptions();
         $this->configureEvents();
+        $this->bootPlugins();
     }
 
     /**
@@ -97,6 +99,18 @@ class AppServiceProvider extends ServiceProvider
                 // 返回 null 继续主流程
             }
         );
+    }
+
+    /**
+     * 启动插件系统
+     */
+    protected function bootPlugins(): void
+    {
+        try {
+            app(PluginManager::class)->boot();
+        } catch (\Throwable $e) {
+            Log::error('插件系统启动失败', ['error' => $e->getMessage()]);
+        }
     }
 
     /**

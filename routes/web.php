@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Front\ArticleController;
 use App\Http\Controllers\Front\CheckinController;
 use App\Http\Controllers\Front\GuestOrderController;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Front\OrderController;
+use App\Http\Controllers\Front\OrderQueryController;
 use App\Http\Controllers\Front\PaymentCallbackController;
 use App\Http\Controllers\Front\ProductController;
 use App\Http\Controllers\Front\PromotionController;
 use App\Http\Controllers\Front\RechargeController;
+use App\Http\Controllers\Front\SitemapController;
+use App\Http\Controllers\Front\TicketController;
+use App\Http\Controllers\Front\TicketReplyController;
 use App\Http\Controllers\Front\UserBalanceController;
 use App\Http\Controllers\Front\UserOrderController;
 use App\Http\Controllers\Front\WithdrawalController;
@@ -28,10 +33,17 @@ Route::get('/products/{product}', [ProductController::class, 'show'])->name('pro
 Route::post('/guest/orders/{product}', [GuestOrderController::class, 'store'])
     ->name('guest.orders.store');
 
-// 游客订单查询（后续任务 26 实现）
-Route::get('/orders/query', function () {
-    return inertia('front/orders/query');
-})->name('orders.query');
+// 游客订单查询（频率限制：每 IP 每分钟 20 次）
+Route::get('/orders/query', [OrderQueryController::class, 'show'])->name('orders.query');
+Route::post('/orders/query', [OrderQueryController::class, 'search'])
+    ->middleware('throttle:20,1')
+    ->name('orders.query.search');
+
+// 文章详情
+Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
+
+// Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // 支付回调（排除 CSRF，服务器间通信）
 Route::post('/api/callback/{channel}', [PaymentCallbackController::class, 'handle'])
@@ -55,10 +67,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::get('/orders/{order}/payment', [OrderController::class, 'payment'])->name('orders.payment');
 
+    // 工单
+    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+    Route::get('/tickets/create', fn () => inertia('front/tickets/create'))->name('tickets.create');
+    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+    Route::post('/tickets/{ticket}/replies', [TicketReplyController::class, 'store'])->name('tickets.replies.store');
+
     // 余额充值
     Route::post('/user/recharge', [RechargeController::class, 'store'])->name('user.recharge');
-
-    // 用户中心
     Route::get('/user/orders', [UserOrderController::class, 'index'])->name('user.orders');
     Route::get('/user/balance', [UserBalanceController::class, 'index'])->name('user.balance');
     Route::post('/user/checkin', [CheckinController::class, 'store'])->name('user.checkin');

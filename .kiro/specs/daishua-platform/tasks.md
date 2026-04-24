@@ -240,191 +240,191 @@
 
 ## 第十一阶段：工单系统
 
-- [ ] 25. 工单服务与控制器
-  - [ ] 25.1 创建 `app/Http/Controllers/Front/TicketController.php`（index、store、show）
-  - [ ] 25.2 创建 `app/Http/Controllers/Front/TicketReplyController.php`（store，自动更新工单状态）
-  - [ ] 25.3 实现工单状态流转（用户回复 → Open；管理员回复 → Replied；管理员关闭 → Closed）
-  - [ ] 25.4 创建前台工单页面：`tickets/index.tsx`、`tickets/create.tsx`、`tickets/show.tsx`
-  - [ ] 25.5 创建 `resources/js/components/front/TicketReplyThread.tsx`（多轮回复展示）
+- [x] 25. 工单服务与控制器
+  - [x] 25.1 创建 `app/Http/Controllers/Front/TicketController.php`（index、store、show）
+  - [x] 25.2 创建 `app/Http/Controllers/Front/TicketReplyController.php`（store，自动更新工单状态）
+  - [x] 25.3 实现工单状态流转（用户回复 → Open；管理员回复 → Replied；管理员关闭 → Closed）
+  - [x] 25.4 创建前台工单页面：`tickets/index.tsx`、`tickets/create.tsx`、`tickets/show.tsx`
+  - [x] 25.5 创建 `resources/js/components/front/TicketReplyThread.tsx`（多轮回复展示）
   - 验证：工单状态流转正确；Closed 状态下用户无法回复
   - 需求：需求 12.1、12.2、12.3、12.4、12.5、12.6
 
 ## 第十二阶段：游客订单查询
 
-- [ ] 26. 游客订单查询
-  - [ ] 26.1 创建 `app/Http/Controllers/Front/OrderQueryController.php`（show、search 方法）
-  - [ ] 26.2 实现频率限制（throttle:20,1）
-  - [ ] 26.3 实现卡密内容展示（CardKey 类型且 Completed 状态时展示）
-  - [ ] 26.4 创建前台查询页面 `resources/js/pages/front/orders/query.tsx`
-  - [ ] 26.5 创建 `resources/js/components/front/OrderStatusBadge.tsx`
+- [x] 26. 游客订单查询
+  - [x] 26.1 创建 `app/Http/Controllers/Front/OrderQueryController.php`（show、search 方法）
+  - [x] 26.2 实现频率限制（throttle:20,1）
+  - [x] 26.3 实现卡密内容展示（CardKey 类型且 Completed 状态时展示）
+  - [x] 26.4 创建前台查询页面 `resources/js/pages/front/orders/query.tsx`
+  - [x] 26.5 创建 `resources/js/components/front/OrderStatusBadge.tsx`
   - 验证：订单不存在时返回通用提示；超频时返回 429；卡密内容正确展示
   - 需求：需求 11.1、11.2、11.3、11.4、11.5、11.6
 
 ## 第十三阶段：文章与 SEO 系统
 
-- [ ] 27. 文章系统
-  - [ ] 27.1 创建 `app/Http/Controllers/Front/ArticleController.php`（show 方法，软删除返回 410）
-  - [ ] 27.2 创建 `app/Http/Controllers/Front/SitemapController.php`（生成 sitemap.xml）
-  - [ ] 27.3 创建前台文章详情页 `resources/js/pages/front/articles/show.tsx`（含 SEO meta 标签）
-  - [ ] 27.4 实现 slug 自动生成（基于标题，中文转拼音或 UUID）
+- [x] 27. 文章系统
+  - [x] 27.1 创建 `app/Http/Controllers/Front/ArticleController.php`（show 方法，软删除返回 410）
+  - [x] 27.2 创建 `app/Http/Controllers/Front/SitemapController.php`（生成 sitemap.xml）
+  - [x] 27.3 创建前台文章详情页 `resources/js/pages/front/articles/show.tsx`（含 SEO meta 标签）
+  - [x] 27.4 实现 slug 自动生成（基于标题，中文转拼音或 UUID）
   - 验证：删除文章后原 URL 返回 410；sitemap.xml 包含所有已发布文章
   - 需求：需求 14.1、14.2、14.3、14.6、14.7
 
 
 ## 第十四阶段：管理后台
 
-- [ ] 28. 管理后台路由与布局
-  - [ ] 28.1 创建 `routes/admin.php` 并在 bootstrap/app.php 中加载
-  - [ ] 28.2 创建管理后台布局组件 `resources/js/layouts/admin-layout.tsx`（侧边栏导航）
-  - [ ] 28.3 创建 `app/Http/Controllers/Admin/DashboardController.php`（统计面板数据：今日订单、今日收入、总用户数、待处理工单数）
-  - [ ] 28.4 创建管理后台首页 `resources/js/pages/admin/dashboard.tsx`
-  - [ ] 28.5 创建 `resources/js/components/admin/StatsCard.tsx`
+- [x] 28. 管理后台路由与布局
+  - [x] 28.1 创建 `routes/admin.php` 并在 bootstrap/app.php 中加载
+  - [x] 28.2 创建管理后台布局组件 `resources/js/layouts/admin-layout.tsx`（侧边栏导航）
+  - [x] 28.3 创建 `app/Http/Controllers/Admin/DashboardController.php`（统计面板数据：今日订单、今日收入、总用户数、待处理工单数）
+  - [x] 28.4 创建管理后台首页 `resources/js/pages/admin/dashboard.tsx`
+  - [x] 28.5 创建 `resources/js/components/admin/StatsCard.tsx`
   - 验证：管理后台首页正确展示统计数据；非管理员无法访问
   - 需求：需求 7.1、7.10
 
-- [ ] 29. 分站管理（超级管理员）
-  - [ ] 29.1 创建 `app/Http/Controllers/Admin/StationController.php`（CRUD + 启用/禁用）
-  - [ ] 29.2 创建分站管理页面：`admin/stations/index.tsx`、`admin/stations/create.tsx`、`admin/stations/edit.tsx`
+- [x] 29. 分站管理（超级管理员）
+  - [x] 29.1 创建 `app/Http/Controllers/Admin/StationController.php`（CRUD + 启用/禁用）
+  - [x] 29.2 创建分站管理页面：`admin/stations/index.tsx`、`admin/stations/create.tsx`、`admin/stations/edit.tsx`
   - 验证：创建分站后可通过对应域名访问；禁用分站后前台返回 503
   - 需求：需求 7.2、1.7
 
-- [ ] 30. 商品与分类管理（超级管理员）
-  - [ ] 30.1 创建 `app/Http/Controllers/Admin/CategoryController.php`（CRUD，支持排序）
-  - [ ] 30.2 创建 `app/Http/Controllers/Admin/ProductController.php`（CRUD，含 API 供应商关联、params_config 编辑）
-  - [ ] 30.3 创建商品管理页面：`admin/products/index.tsx`、`admin/products/create.tsx`、`admin/products/edit.tsx`
-  - [ ] 30.4 创建分类管理页面 `admin/categories/index.tsx`
+- [x] 30. 商品与分类管理（超级管理员）
+  - [x] 30.1 创建 `app/Http/Controllers/Admin/CategoryController.php`（CRUD，支持排序）
+  - [x] 30.2 创建 `app/Http/Controllers/Admin/ProductController.php`（CRUD，含 API 供应商关联、params_config 编辑）
+  - [x] 30.3 创建商品管理页面：`admin/products/index.tsx`、`admin/products/create.tsx`、`admin/products/edit.tsx`
+  - [x] 30.4 创建分类管理页面 `admin/categories/index.tsx`
   - 验证：商品创建后在前台正确展示；API 对接类型商品可关联供应商
   - 需求：需求 7.3、2.1、2.3、2.4
 
-- [ ] 31. API 供应商管理
-  - [ ] 31.1 创建 `app/Http/Controllers/Admin/ApiSupplierController.php`（CRUD + test() 连通性测试）
-  - [ ] 31.2 创建 API 供应商管理页面：`admin/api-suppliers/index.tsx`、`admin/api-suppliers/edit.tsx`
+- [x] 31. API 供应商管理
+  - [x] 31.1 创建 `app/Http/Controllers/Admin/ApiSupplierController.php`（CRUD + test() 连通性测试）
+  - [x] 31.2 创建 API 供应商管理页面：`admin/api-suppliers/index.tsx`、`admin/api-suppliers/edit.tsx`
   - 验证：连通性测试返回供应商响应；配置保存后队列任务使用新配置
   - 需求：需求 7.4、15.4
 
-- [ ] 32. 订单管理
-  - [ ] 32.1 创建 `app/Http/Controllers/Admin/OrderController.php`（index 含筛选，updateStatus 手动修改状态）
-  - [ ] 32.2 实现操作日志记录（修改订单状态时写入 gm_admin_logs）
-  - [ ] 32.3 创建订单管理页面：`admin/orders/index.tsx`（含 Station/状态/时间筛选）、`admin/orders/show.tsx`
-  - [ ] 32.4 创建 `resources/js/components/admin/OrderTable.tsx`
+- [x] 32. 订单管理
+  - [x] 32.1 创建 `app/Http/Controllers/Admin/OrderController.php`（index 含筛选，updateStatus 手动修改状态）
+  - [x] 32.2 实现操作日志记录（修改订单状态时写入 gm_admin_logs）
+  - [x] 32.3 创建订单管理页面：`admin/orders/index.tsx`（含 Station/状态/时间筛选）、`admin/orders/show.tsx`
+  - [x] 32.4 创建 `resources/js/components/admin/OrderTable.tsx`
   - 验证：筛选功能正确；手动修改状态后操作日志有记录
   - 需求：需求 7.5、7.6、7.12、16.5
 
-- [ ] 33. 价格模板管理（分站管理员）
-  - [ ] 33.1 创建 `app/Http/Controllers/Admin/PriceTemplateController.php`（CRUD，含模板项管理）
-  - [ ] 33.2 创建价格模板管理页面：`admin/price-templates/index.tsx`、`admin/price-templates/edit.tsx`
-  - [ ] 33.3 修改价格模板时清除 PriceService 缓存
+- [x] 33. 价格模板管理（分站管理员）
+  - [x] 33.1 创建 `app/Http/Controllers/Admin/PriceTemplateController.php`（CRUD，含模板项管理）
+  - [x] 33.2 创建价格模板管理页面：`admin/price-templates/index.tsx`、`admin/price-templates/edit.tsx`
+  - [x] 33.3 修改价格模板时清除 PriceService 缓存
   - 验证：修改价格模板后前台商品价格立即更新
   - 需求：需求 7.7、8.1、8.5
 
-- [ ] 34. 用户管理（分站管理员）
-  - [ ] 34.1 创建 `app/Http/Controllers/Admin/UserController.php`（index、show、adjustBalance、封禁）
-  - [ ] 34.2 创建 `resources/js/components/admin/UserBalanceAdjustModal.tsx`
-  - [ ] 34.3 创建用户管理页面：`admin/users/index.tsx`、`admin/users/show.tsx`
+- [x] 34. 用户管理（分站管理员）
+  - [x] 34.1 创建 `app/Http/Controllers/Admin/UserController.php`（index、show、adjustBalance、封禁）
+  - [x] 34.2 创建 `resources/js/components/admin/UserBalanceAdjustModal.tsx`
+  - [x] 34.3 创建用户管理页面：`admin/users/index.tsx`、`admin/users/show.tsx`
   - 验证：调整余额后 gm_balance_logs 有记录；封禁用户后无法登录
   - 需求：需求 7.8
 
-- [ ] 35. 提现审核（分站管理员）
-  - [ ] 35.1 创建 `app/Http/Controllers/Admin/WithdrawalController.php`（index、审核通过/拒绝）
-  - [ ] 35.2 实现审核通过时扣减冻结余额；拒绝时解冻余额
-  - [ ] 35.3 创建提现管理页面 `admin/withdrawals/index.tsx`
+- [x] 35. 提现审核（分站管理员）
+  - [x] 35.1 创建 `app/Http/Controllers/Admin/WithdrawalController.php`（index、审核通过/拒绝）
+  - [x] 35.2 实现审核通过时扣减冻结余额；拒绝时解冻余额
+  - [x] 35.3 创建提现管理页面 `admin/withdrawals/index.tsx`
   - 验证：审核通过后冻结余额清零；拒绝后余额恢复
   - 需求：需求 7.9
 
-- [ ] 36. 工单管理（分站管理员）
-  - [ ] 36.1 创建 `app/Http/Controllers/Admin/TicketController.php`（index、show、close）
-  - [ ] 36.2 创建 `app/Http/Controllers/Admin/TicketReplyController.php`（store，更新工单状态为 Replied）
-  - [ ] 36.3 创建工单管理页面：`admin/tickets/index.tsx`、`admin/tickets/show.tsx`
+- [x] 36. 工单管理（分站管理员）
+  - [x] 36.1 创建 `app/Http/Controllers/Admin/TicketController.php`（index、show、close）
+  - [x] 36.2 创建 `app/Http/Controllers/Admin/TicketReplyController.php`（store，更新工单状态为 Replied）
+  - [x] 36.3 创建工单管理页面：`admin/tickets/index.tsx`、`admin/tickets/show.tsx`
   - 验证：管理员回复后工单状态变为 Replied；关闭后用户无法回复
   - 需求：需求 7、12.4、12.6、12.7
 
-- [ ] 37. 卡密管理（分站管理员）
-  - [ ] 37.1 创建 `app/Http/Controllers/Admin/CardKeyController.php`（index、import）
-  - [ ] 37.2 创建 `resources/js/components/admin/CardKeyImportModal.tsx`（批量导入，展示导入结果）
-  - [ ] 37.3 创建卡密管理页面 `admin/card-keys/index.tsx`（展示库存数量和使用情况）
+- [x] 37. 卡密管理（分站管理员）
+  - [x] 37.1 创建 `app/Http/Controllers/Admin/CardKeyController.php`（index、import）
+  - [x] 37.2 创建 `resources/js/components/admin/CardKeyImportModal.tsx`（批量导入，展示导入结果）
+  - [x] 37.3 创建卡密管理页面 `admin/card-keys/index.tsx`（展示库存数量和使用情况）
   - 验证：批量导入后库存数量正确；重复卡密被跳过并报告数量
   - 需求：需求 9.1、9.6、9.7
 
-- [ ] 38. 文章管理（分站管理员）
-  - [ ] 38.1 创建 `app/Http/Controllers/Admin/ArticleController.php`（CRUD）
-  - [ ] 38.2 创建文章管理页面：`admin/articles/index.tsx`、`admin/articles/edit.tsx`（含富文本编辑器）
+- [x] 38. 文章管理（分站管理员）
+  - [x] 38.1 创建 `app/Http/Controllers/Admin/ArticleController.php`（CRUD）
+  - [x] 38.2 创建文章管理页面：`admin/articles/index.tsx`、`admin/articles/edit.tsx`（含富文本编辑器）
   - 验证：发布文章后前台可访问；删除后返回 410
   - 需求：需求 14.1、14.4、14.5
 
 
 ## 第十五阶段：插件系统
 
-- [ ] 39. 插件基础框架
-  - [ ] 39.1 创建 `app/Plugins/AbstractPlugin.php`（getName()、getVersion()、register()、onEnable()、onDisable() 抽象类）
-  - [ ] 39.2 创建 `app/Services/PluginManager.php`（boot()、loadPlugin()，异常捕获不影响主流程）
-  - [ ] 39.3 在 AppServiceProvider 中调用 PluginManager::boot()
-  - [ ] 39.4 创建 `plugins/` 目录和示例插件（DiscountPlugin）
-  - [ ] 39.5 创建 `app/Http/Controllers/Admin/PluginController.php`（index、启用/禁用）
-  - [ ] 39.6 创建插件管理页面 `admin/plugins/index.tsx`
+- [x] 39. 插件基础框架
+  - [x] 39.1 创建 `app/Plugins/AbstractPlugin.php`（getName()、getVersion()、register()、onEnable()、onDisable() 抽象类）
+  - [x] 39.2 创建 `app/Services/PluginManager.php`（boot()、loadPlugin()，异常捕获不影响主流程）
+  - [x] 39.3 在 AppServiceProvider 中调用 PluginManager::boot()
+  - [x] 39.4 创建 `plugins/` 目录和示例插件（DiscountPlugin）
+  - [x] 39.5 创建 `app/Http/Controllers/Admin/PluginController.php`（index、启用/禁用）
+  - [x] 39.6 创建插件管理页面 `admin/plugins/index.tsx`
   - 验证：插件抛出异常时主流程不中断；禁用插件后其监听器不再触发
   - 需求：需求 10.4、10.5、10.6、10.7、7.11
 
 
 ## 第十六阶段：属性测试（正确性验证）
 
-- [ ] 40. 属性测试：域名唯一性与 Host 路由（Property 1、2）
-  - [ ] 40.1 编写 `tests/Feature/Middleware/TenantMiddlewareTest.php`
+- [x] 40. 属性测试：域名唯一性与 Host 路由（Property 1、2）
+  - [x] 40.1 编写 `tests/Feature/Middleware/TenantMiddlewareTest.php`
     - 测试：创建两个相同域名的 Station 应失败（唯一约束）
     - 测试：100 次随机域名，Host 头路由到正确 Station
     - 测试：未知域名路由到主站
   - 需求：需求 1.1、1.2、1.3
 
-- [ ] 41. 属性测试：订单总价计算（Property 3）
-  - [ ] 41.1 编写 `tests/Unit/Services/OrderServiceTest.php`
+- [x] 41. 属性测试：订单总价计算（Property 3）
+  - [x] 41.1 编写 `tests/Unit/Services/OrderServiceTest.php`
     - 测试：100 次随机单价（0.01~1000）× 随机数量（1~100），结果等于 bcmul(price, qty, 2)
     - 测试：浮点数输入不产生精度误差
   - 需求：需求 3.4
 
-- [ ] 42. 属性测试：余额支付原子性（Property 4、5）
-  - [ ] 42.1 编写 `tests/Feature/Users/BalanceTest.php`
+- [x] 42. 属性测试：余额支付原子性（Property 4、5）
+  - [x] 42.1 编写 `tests/Feature/Users/BalanceTest.php`
     - 测试：余额充足时，支付后余额精确减少，日志记录正确（100 次随机金额）
     - 测试：余额不足时，支付被拒绝，余额不变，无日志记录
   - 需求：需求 3.6、3.7、6.5
 
-- [ ] 43. 属性测试：订单号唯一性（Property 6）
-  - [ ] 43.1 编写 `tests/Unit/Services/OrderServiceTest.php`（追加）
+- [x] 43. 属性测试：订单号唯一性（Property 6）
+  - [x] 43.1 编写 `tests/Unit/Services/OrderServiceTest.php`（追加）
     - 测试：并发创建 50 个订单，所有 order_no 两两不同
   - 需求：需求 3.10
 
-- [ ] 44. 属性测试：支付签名验证（Property 7）
-  - [ ] 44.1 编写 `tests/Unit/Support/Payment/EpayAdapterTest.php`
+- [x] 44. 属性测试：支付签名验证（Property 7）
+  - [x] 44.1 编写 `tests/Unit/Support/Payment/EpayAdapterTest.php`
     - 测试：100 次随机参数，正确签名后 verifyCallback 返回 true
     - 测试：修改任意参数值后 verifyCallback 返回 false
     - 测试：修改签名字符后 verifyCallback 返回 false
   - 需求：需求 5.3
 
-- [ ] 45. 属性测试：支付回调幂等性（Property 8）
-  - [ ] 45.1 编写 `tests/Feature/Orders/PaymentCallbackTest.php`
+- [x] 45. 属性测试：支付回调幂等性（Property 8）
+  - [x] 45.1 编写 `tests/Feature/Orders/PaymentCallbackTest.php`
     - 测试：同一订单重复回调 3 次，订单状态和余额与第一次处理后相同
   - 需求：需求 5.6
 
-- [ ] 46. 属性测试：价格模板计算（Property 9、10）
-  - [ ] 46.1 编写 `tests/Unit/Services/PriceServiceTest.php`
+- [x] 46. 属性测试：价格模板计算（Property 9、10）
+  - [x] 46.1 编写 `tests/Unit/Services/PriceServiceTest.php`
     - 测试：100 次随机基础价格 × 随机倍数，结果等于 bcmul(price, multiplier, 4)
     - 测试：enforce_min_price=true 时，结果不低于基础价格
     - 测试：同时存在固定价格和倍数模板时，返回固定价格
   - 需求：需求 8.2、8.4、8.8
 
-- [ ] 47. 属性测试：卡密分配（Property 11、12）
-  - [ ] 47.1 编写 `tests/Feature/CardKeys/CardKeyFulfillmentTest.php`
+- [x] 47. 属性测试：卡密分配（Property 11、12）
+  - [x] 47.1 编写 `tests/Feature/CardKeys/CardKeyFulfillmentTest.php`
     - 测试：库存 S >= 数量 Q 时，分配后未使用卡密减少 Q，订单状态为 Completed
     - 测试：库存 S < 数量 Q 时，订单状态为 Failed，余额退回
     - 测试：同一批卡密导入两次，数据库数量与导入一次相同
   - 需求：需求 9.3、9.4、9.7、4.5、4.6
 
-- [ ] 48. 属性测试：推广奖励计算（Property 13）
-  - [ ] 48.1 编写 `tests/Feature/Promotions/PromotionRewardTest.php`
+- [x] 48. 属性测试：推广奖励计算（Property 13）
+  - [x] 48.1 编写 `tests/Feature/Promotions/PromotionRewardTest.php`
     - 测试：100 次随机订单金额 × 随机比例，奖励等于 bcmul(amount, rate, 2)
     - 测试：比例为 0 时不发放奖励，但推广关系记录存在
   - 需求：需求 13.3、13.7
 
-- [ ] 49. 属性测试：签到每日唯一性（Property 14）
-  - [ ] 49.1 编写 `tests/Feature/Users/CheckinTest.php`
+- [x] 49. 属性测试：签到每日唯一性（Property 14）
+  - [x] 49.1 编写 `tests/Feature/Users/CheckinTest.php`
     - 测试：同一用户同一天第一次签到成功，余额增加
     - 测试：同一用户同一天第二次签到被拒绝，余额不变
   - 需求：需求 6.6、6.7
@@ -432,17 +432,17 @@
 
 ## 第十七阶段：异常处理与安全加固
 
-- [ ] 50. 全局异常处理
-  - [ ] 50.1 创建业务异常类层次（`app/Exceptions/BusinessException.php` 及子类：InsufficientBalanceException、InsufficientCardKeyStockException、OrderAlreadyPaidException、InvalidPaymentSignatureException、StationDisabledException、PluginExecutionException）
-  - [ ] 50.2 在 `bootstrap/app.php` 配置全局异常处理（业务异常返回 422，签名无效记录安全日志，插件异常记录后继续）
+- [x] 50. 全局异常处理
+  - [x] 50.1 创建业务异常类层次（`app/Exceptions/BusinessException.php` 及子类：InsufficientBalanceException、InsufficientCardKeyStockException、OrderAlreadyPaidException、InvalidPaymentSignatureException、StationDisabledException、PluginExecutionException）
+  - [x] 50.2 在 `bootstrap/app.php` 配置全局异常处理（业务异常返回 422，签名无效记录安全日志，插件异常记录后继续）
   - 验证：业务异常返回 422 JSON；签名无效时 security 日志有记录
   - 需求：需求 16.3、16.7
 
-- [ ] 51. 路由与安全配置
-  - [ ] 51.1 配置前台路由（`routes/web.php`，含 TenantMiddleware、throttle）
-  - [ ] 51.2 配置管理后台路由（`routes/admin.php`，含 admin/super_admin 中间件）
-  - [ ] 51.3 配置支付回调路由（排除 CSRF）
-  - [ ] 51.4 配置 TypeScript 类型定义文件（`resources/js/types/models.ts`、`enums.ts`）
+- [x] 51. 路由与安全配置
+  - [x] 51.1 配置前台路由（`routes/web.php`，含 TenantMiddleware、throttle）
+  - [x] 51.2 配置管理后台路由（`routes/admin.php`，含 admin/super_admin 中间件）
+  - [x] 51.3 配置支付回调路由（排除 CSRF）
+  - [x] 51.4 配置 TypeScript 类型定义文件（`resources/js/types/models.ts`、`enums.ts`）
   - 验证：所有路由按设计文档正确注册；CSRF 排除仅限回调路由
   - 需求：需求 16.3、16.4、16.9
 

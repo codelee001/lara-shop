@@ -1,0 +1,4 @@
+﻿import AdminLayout from "@/layouts/admin/admin-layout"; import { Head } from "@inertiajs/react";
+export default function AdminPriceTemplates({ templates }: any) {
+  return (<AdminLayout><Head title="价格模板" /><div className="p-6"><h1 className="text-xl font-bold mb-4">价格模板</h1><div className="space-y-2">{templates.map((t: any) => (<div key={t.id} className="bg-white rounded-lg p-4 shadow-sm"><p className="font-medium">{t.name} <span className="text-xs text-gray-400">({t.mode_label})</span>{t.is_default && <span className="ml-2 text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">默认</span>}</p>{t.mode === "multiplier" && <p className="text-sm text-gray-500 mt-1">倍数：{t.multiplier}x</p>}<p className="text-xs text-gray-400 mt-1">{t.items_count} 个固定价格项</p></div>))}</div></div></AdminLayout>);
+}

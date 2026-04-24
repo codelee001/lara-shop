@@ -7,7 +7,7 @@ beforeEach(function () {
 });
 
 test('registration screen can be rendered', function () {
-    $response = $this->get(route('register'));
+    $response = $this->get(route('register.page'));
 
     $response->assertOk();
 });

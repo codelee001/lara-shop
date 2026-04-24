@@ -1,0 +1,4 @@
+﻿import AdminLayout from "@/layouts/admin/admin-layout"; import { Head, useForm } from "@inertiajs/react";
+export default function AdminWithdrawals({ requests }: any) {
+  return (<AdminLayout><Head title="提现审核" /><div className="p-6"><h1 className="text-xl font-bold mb-4">提现审核</h1><div className="space-y-3">{requests.data.map((r: any) => (<div key={r.id} className="bg-white rounded-lg p-4 shadow-sm flex items-center justify-between"><div><p className="font-medium">{r.user?.name} 申请提现 <span className="text-red-500">¥{r.amount}</span></p><p className="text-xs text-gray-400">{r.account_info}</p></div><span className={`text-sm px-2 py-1 rounded ${r.status === "pending" ? "bg-yellow-100 text-yellow-700" : r.status === "approved" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>{r.status_label}</span></div>))}</div></div></AdminLayout>);
+}

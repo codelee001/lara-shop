@@ -1,0 +1,4 @@
+﻿import AdminLayout from "@/layouts/admin/admin-layout"; import { Head, Link } from "@inertiajs/react";
+export default function AdminTickets({ tickets }: any) {
+  return (<AdminLayout><Head title="工单管理" /><div className="p-6"><h1 className="text-xl font-bold mb-4">工单管理</h1><div className="space-y-2">{tickets.data.map((t: any) => (<Link key={t.id} href={`/admin/tickets/${t.id}`} className="block bg-white rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow"><div className="flex items-center justify-between"><p className="font-medium">{t.subject}</p><span className="text-xs text-yellow-700 bg-yellow-100 px-2 py-0.5 rounded-full">{t.status_label}</span></div><p className="text-xs text-gray-400 mt-1">{t.user?.name} · {new Date(t.created_at).toLocaleString("zh-CN")}</p></Link>))}</div></div></AdminLayout>);
+}

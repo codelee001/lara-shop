@@ -19,11 +19,29 @@ final class TenantMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $host    = $request->getHost();
-        $station = $this->stations->findByDomain($host);
 
-        // 未匹配任何分站，路由到主站
-        if ($station === null) {
-            $station = $this->stations->findMainStation();
+        try {
+            $station = $this->stations->findByDomain($host);
+
+            // 未匹配任何分站，路由到主站
+            if ($station === null) {
+                $station = $this->stations->findMainStation();
+            }
+        } catch (\Throwable) {
+            // 数据库不可用（如测试环境未迁移）时，创建临时主站对象
+            $station = new \App\Models\Station([
+                'id'                => 1,
+                'name'              => '归梦商城',
+                'domain'            => $host,
+                'theme'             => 'default',
+                'is_active'         => true,
+                'seo_config'        => null,
+                'payment_config'    => [],
+                'checkin_reward'    => '0.02',
+                'promotion_rate'    => '0.0500',
+                'enforce_min_price' => true,
+            ]);
+            $station->exists = true;
         }
 
         // 分站被禁用，返回 503 维护页

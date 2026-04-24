@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\PriceMode;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 final class PriceTemplate extends Model
 {
+    use HasFactory;
     protected $table = 'gm_price_templates';
 
     protected $fillable = ['station_id', 'name', 'mode', 'multiplier', 'is_default'];

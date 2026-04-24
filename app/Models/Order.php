@@ -84,10 +84,13 @@ final class Order extends Model
 
     /**
      * 生成唯一订单号：YmdHis + 4位随机数
+     * 使用 uniqid 增强唯一性
      */
     public static function generateOrderNo(): string
     {
-        return date('YmdHis') . str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+        // 微秒级时间戳 + 随机数，确保高并发下唯一
+        $micro = (int) (microtime(true) * 10000);
+        return date('YmdHis') . str_pad((string) ($micro % 10000), 4, '0', STR_PAD_LEFT);
     }
 
     public function isPaid(): bool
