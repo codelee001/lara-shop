@@ -58,182 +58,182 @@
 
 ## 第二阶段：多租户系统
 
-- [ ] 5. StationRepository 与 TenantMiddleware
-  - [ ] 5.1 创建 `app/Repositories/StationRepository.php`（findByDomain()、findMainStation() 方法，带 Redis 缓存）
-  - [ ] 5.2 创建 `app/Http/Middleware/TenantMiddleware.php`（Host 头识别分站，注入 Station 到服务容器，禁用分站返回 503）
-  - [ ] 5.3 在 `bootstrap/app.php` 注册 TenantMiddleware 为全局中间件
-  - [ ] 5.4 更新 `app/Http/Middleware/HandleInertiaRequests.php`，在 share() 中注入当前 station 信息
+- [x] 5. StationRepository 与 TenantMiddleware
+  - [x] 5.1 创建 `app/Repositories/StationRepository.php`（findByDomain()、findMainStation() 方法，带 Redis 缓存）
+  - [x] 5.2 创建 `app/Http/Middleware/TenantMiddleware.php`（Host 头识别分站，注入 Station 到服务容器，禁用分站返回 503）
+  - [x] 5.3 在 `bootstrap/app.php` 注册 TenantMiddleware 为全局中间件
+  - [x] 5.4 更新 `app/Http/Middleware/HandleInertiaRequests.php`，在 share() 中注入当前 station 信息
   - 验证：访问不同域名时 `app(Station::class)` 返回对应分站；访问未知域名时返回主站；禁用分站返回 503
   - 需求：需求 1.1、1.2、1.3、1.8
 
-- [ ] 6. 管理员权限中间件
-  - [ ] 6.1 在 User 模型添加 `is_super_admin` 字段和对应迁移
-  - [ ] 6.2 创建 `app/Http/Middleware/AdminAuthMiddleware.php`（验证用户已登录且有管理权限）
-  - [ ] 6.3 创建 `app/Http/Middleware/SuperAdminMiddleware.php`（验证用户为超级管理员）
-  - [ ] 6.4 注册中间件别名：`admin`、`super_admin`
+- [x] 6. 管理员权限中间件
+  - [x] 6.1 在 User 模型添加 `is_super_admin` 字段和对应迁移
+  - [x] 6.2 创建 `app/Http/Middleware/AdminAuthMiddleware.php`（验证用户已登录且有管理权限）
+  - [x] 6.3 创建 `app/Http/Middleware/SuperAdminMiddleware.php`（验证用户为超级管理员）
+  - [x] 6.4 注册中间件别名：`admin`、`super_admin`
   - 验证：非管理员访问 /admin 路由返回 401/403；超级管理员可访问所有后台路由
   - 需求：需求 7.1、16.4
 
 
 ## 第三阶段：用户认证系统
 
-- [ ] 7. Laravel Fortify 扩展
-  - [ ] 7.1 配置 Fortify（启用注册、登录、密码重置、双因素认证）
-  - [ ] 7.2 创建 `app/Actions/Fortify/CreateNewUser.php`（注册时自动关联当前 Station，初始余额为 0）
-  - [ ] 7.3 创建 `app/Events/BeforeUserRegister.php` 事件（插件钩子）
-  - [ ] 7.4 在 CreateNewUser 中触发 BeforeUserRegister 事件
+- [x] 7. Laravel Fortify 扩展
+  - [x] 7.1 配置 Fortify（启用注册、登录、密码重置、双因素认证）
+  - [x] 7.2 创建 `app/Actions/Fortify/CreateNewUser.php`（注册时自动关联当前 Station，初始余额为 0）
+  - [x] 7.3 创建 `app/Events/BeforeUserRegister.php` 事件（插件钩子）
+  - [x] 7.4 在 CreateNewUser 中触发 BeforeUserRegister 事件
   - 验证：用户注册后 station_id 正确，balance=0；双因素认证可正常启用
   - 需求：需求 6.1、6.2、6.3、6.4、16.6
 
-- [ ] 8. 推广链接注册
-  - [ ] 8.1 创建推广链接中间件（从 URL 参数 `?ref=xxx` 提取推广者 ID，存入 Session）
-  - [ ] 8.2 修改 CreateNewUser，从 Session 读取推广者 ID 并写入 referrer_id
-  - [ ] 8.3 创建推广链接生成辅助函数（base64 编码用户 ID）
+- [x] 8. 推广链接注册
+  - [x] 8.1 创建推广链接中间件（从 URL 参数 `?ref=xxx` 提取推广者 ID，存入 Session）
+  - [x] 8.2 修改 CreateNewUser，从 Session 读取推广者 ID 并写入 referrer_id微信31938028149082490暖风机看上你看见你是的撒到期
+  - [x] 8.3 创建推广链接生成辅助函数（base64 编码用户 ID）
   - 验证：通过推广链接注册的用户 referrer_id 正确
   - 需求：需求 13.1、13.2
 
 
 ## 第四阶段：商品与分类系统
 
-- [ ] 9. 商品分类服务与前台展示
-  - [ ] 9.1 创建 `app/Services/CategoryService.php`（getActiveCategories()，按 sort_order 排序）
-  - [ ] 9.2 创建 `app/Http/Controllers/Front/HomeController.php`（返回分类列表给 Inertia）
-  - [ ] 9.3 创建前台首页 `resources/js/pages/front/home.tsx`（展示商品分类列表）
-  - [ ] 9.4 创建 `resources/js/components/front/ProductCard.tsx`（商品卡片组件）
+- [x] 9. 商品分类服务与前台展示
+  - [x] 9.1 创建 `app/Services/CategoryService.php`（getActiveCategories()，按 sort_order 排序）
+  - [x] 9.2 创建 `app/Http/Controllers/Front/HomeController.php`（返回分类列表给 Inertia）
+  - [x] 9.3 创建前台首页 `resources/js/pages/front/home.tsx`（展示商品分类列表）
+  - [x] 9.4 创建 `resources/js/components/front/ProductCard.tsx`（商品卡片组件）
   - 验证：首页正确展示当前分站的商品分类
   - 需求：需求 2.1、2.2
 
-- [ ] 10. 商品详情页
-  - [ ] 10.1 创建 `app/Http/Controllers/Front/ProductController.php`（show() 方法，含分站价格计算）
-  - [ ] 10.2 创建前台商品详情页 `resources/js/pages/front/products/show.tsx`（展示商品信息、动态参数表单、卡密库存状态）
-  - [ ] 10.3 创建 `resources/js/components/front/OrderForm.tsx`（动态参数字段渲染，支持多种验证规则）
-  - [ ] 10.4 实现卡密库存不足时禁用下单按钮逻辑
+- [x] 10. 商品详情页
+  - [x] 10.1 创建 `app/Http/Controllers/Front/ProductController.php`（show() 方法，含分站价格计算）
+  - [x] 10.2 创建前台商品详情页 `resources/js/pages/front/products/show.tsx`（展示商品信息、动态参数表单、卡密库存状态）
+  - [x] 10.3 创建 `resources/js/components/front/OrderForm.tsx`（动态参数字段渲染，支持多种验证规则）
+  - [x] 10.4 实现卡密库存不足时禁用下单按钮逻辑
   - 验证：商品详情页展示正确的分站价格；卡密库存为 0 时显示"暂时缺货"
   - 需求：需求 2.9、2.10、3.1
 
 
 ## 第五阶段：价格模板系统
 
-- [ ] 11. PriceService 实现
-  - [ ] 11.1 创建 `app/Services/PriceService.php`（getStationPrice() 方法，优先级：固定价格 > 倍数 > 基础价格，使用 bcmath，Redis 缓存 5 分钟）
-  - [ ] 11.2 实现最低价格保护逻辑（enforce_min_price 开关）
-  - [ ] 11.3 创建缓存失效方法（修改价格模板时清除对应缓存）
+- [x] 11. PriceService 实现
+  - [x] 11.1 创建 `app/Services/PriceService.php`（getStationPrice() 方法，优先级：固定价格 > 倍数 > 基础价格，使用 bcmath，Redis 缓存 5 分钟）
+  - [x] 11.2 实现最低价格保护逻辑（enforce_min_price 开关）
+  - [x] 11.3 创建缓存失效方法（修改价格模板时清除对应缓存）
   - 验证：固定价格优先于倍数价格；倍数计算精度正确（bcmul）；enforce_min_price 生效
   - 需求：需求 8.2、8.3、8.4、8.7、8.8
 
 
 ## 第六阶段：下单流程
 
-- [ ] 12. 领域事件与 Hook 基础
-  - [ ] 12.1 创建 `app/Events/BeforeOrderSubmit.php`（含 reject() 方法，允许插件拒绝订单）
-  - [ ] 12.2 创建 `app/Events/AfterOrderCreated.php`
-  - [ ] 12.3 创建 `app/Events/AfterPaymentSuccess.php`
-  - [ ] 12.4 创建 `app/Events/HomeLoaded.php`
+- [x] 12. 领域事件与 Hook 基础
+  - [x] 12.1 创建 `app/Events/BeforeOrderSubmit.php`（含 reject() 方法，允许插件拒绝订单）
+  - [x] 12.2 创建 `app/Events/AfterOrderCreated.php`
+  - [x] 12.3 创建 `app/Events/AfterPaymentSuccess.php`
+  - [x] 12.4 创建 `app/Events/HomeLoaded.php`
   - 验证：事件可正常 dispatch，监听器可正常接收
   - 需求：需求 10.1、10.2
 
-- [ ] 13. OrderService 核心实现
-  - [ ] 13.1 创建 `app/Services/OrderService.php`（createOrder()、handlePaymentSuccess()、dispatchProcessing() 方法）
-  - [ ] 13.2 实现订单号生成（YmdHis + 4位随机数，数据库唯一索引保障）
-  - [ ] 13.3 实现余额支付逻辑（调用 BalanceService，事务内扣减余额并更新订单状态）
-  - [ ] 13.4 创建 `app/Services/RefundService.php`（refundOrder() 方法，Failed 订单退款至余额）
+- [x] 13. OrderService 核心实现
+  - [x] 13.1 创建 `app/Services/OrderService.php`（createOrder()、handlePaymentSuccess()、dispatchProcessing() 方法）
+  - [x] 13.2 实现订单号生成（YmdHis + 4位随机数，数据库唯一索引保障）
+  - [x] 13.3 实现余额支付逻辑（调用 BalanceService，事务内扣减余额并更新订单状态）
+  - [x] 13.4 创建 `app/Services/RefundService.php`（refundOrder() 方法，Failed 订单退款至余额）
   - 验证：余额充足时下单成功；余额不足时抛出异常；订单号唯一
   - 需求：需求 3.4、3.6、3.7、3.10、4.11
 
-- [ ] 14. 下单 Form Request 与控制器
-  - [ ] 14.1 创建 `app/Http/Requests/CreateOrderRequest.php`（动态参数验证，基于 product.params_config）
-  - [ ] 14.2 创建 `app/Http/Controllers/Front/OrderController.php`（store() 方法）
-  - [ ] 14.3 创建 `app/Http/Controllers/Front/GuestOrderController.php`（游客下单，需填写联系方式）
-  - [ ] 14.4 创建支付页面 `resources/js/pages/front/orders/payment.tsx`（展示支付方式选择）
-  - [ ] 14.5 创建 `resources/js/components/front/PaymentMethodSelector.tsx`
+- [x] 14. 下单 Form Request 与控制器
+  - [x] 14.1 创建 `app/Http/Requests/CreateOrderRequest.php`（动态参数验证，基于 product.params_config）
+  - [x] 14.2 创建 `app/Http/Controllers/Front/OrderController.php`（store() 方法）
+  - [x] 14.3 创建 `app/Http/Controllers/Front/GuestOrderController.php`（游客下单，需填写联系方式）
+  - [x] 14.4 创建支付页面 `resources/js/pages/front/orders/payment.tsx`（展示支付方式选择）
+  - [x] 14.5 创建 `resources/js/components/front/PaymentMethodSelector.tsx`
   - 验证：参数验证失败时返回字段级错误；游客下单需填写联系方式
   - 需求：需求 3.2、3.3、3.5、3.8、3.12
 
 
 ## 第七阶段：支付系统
 
-- [ ] 15. 支付适配器
-  - [ ] 15.1 创建 `app/Support/Payment/PaymentAdapterInterface.php`（buildPaymentUrl()、verifyCallback()、parseCallback() 接口）
-  - [ ] 15.2 创建 `app/Support/Payment/CallbackResult.php`（readonly class，含 orderNo、tradeNo、amount、status）
-  - [ ] 15.3 创建 `app/Support/Payment/EpayAdapter.php`（易支付实现，hash_equals 签名验证）
-  - [ ] 15.4 创建 `app/Services/PaymentService.php`（getAdapter()、buildPaymentUrl()、handleCallback() 方法）
-  - [ ] 15.5 在 AppServiceProvider 注册支付适配器绑定
+- [x] 15. 支付适配器
+  - [x] 15.1 创建 `app/Support/Payment/PaymentAdapterInterface.php`（buildPaymentUrl()、verifyCallback()、parseCallback() 接口）
+  - [x] 15.2 创建 `app/Support/Payment/CallbackResult.php`（readonly class，含 orderNo、tradeNo、amount、status）
+  - [x] 15.3 创建 `app/Support/Payment/EpayAdapter.php`（易支付实现，hash_equals 签名验证）
+  - [x] 15.4 创建 `app/Services/PaymentService.php`（getAdapter()、buildPaymentUrl()、handleCallback() 方法）
+  - [x] 15.5 在 AppServiceProvider 注册支付适配器绑定
   - 验证：签名正确时 verifyCallback 返回 true；任意参数篡改后返回 false
   - 需求：需求 5.1、5.2、5.3、5.4
 
-- [ ] 16. 支付回调控制器
-  - [ ] 16.1 创建 `app/Http/Controllers/Front/PaymentCallbackController.php`（handle() 异步回调，returnUrl() 同步回调）
-  - [ ] 16.2 实现幂等性检查（order.status != pending 时直接返回 success）
-  - [ ] 16.3 在回调路由上排除 CSRF 验证
-  - [ ] 16.4 实现支付流水记录（写入 gm_payments 表）
-  - [ ] 16.5 创建 `app/Http/Controllers/Front/RechargeController.php`（余额充值，生成充值订单）
+- [x] 16. 支付回调控制器
+  - [x] 16.1 创建 `app/Http/Controllers/Front/PaymentCallbackController.php`（handle() 异步回调，returnUrl() 同步回调）
+  - [x] 16.2 实现幂等性检查（order.status != pending 时直接返回 success）
+  - [x] 16.3 在回调路由上排除 CSRF 验证
+  - [x] 16.4 实现支付流水记录（写入 gm_payments 表）
+  - [x] 16.5 创建 `app/Http/Controllers/Front/RechargeController.php`（余额充值，生成充值订单）
   - 验证：重复回调不重复处理；签名无效时记录安全日志并返回 fail
   - 需求：需求 5.5、5.6、5.7、6.9
 
 
 ## 第八阶段：订单自动处理
 
-- [ ] 17. API 供应商服务
-  - [ ] 17.1 创建 `app/Services/ApiSupplierService.php`（submitOrder()、queryOrderStatus()、syncOrderStatus() 方法）
-  - [ ] 17.2 实现 HTTP 请求日志记录（写入 gm_api_logs，含请求/响应/耗时）
-  - [ ] 17.3 实现供应商失败计数与告警阈值检测
+- [x] 17. API 供应商服务
+  - [x] 17.1 创建 `app/Services/ApiSupplierService.php`（submitOrder()、queryOrderStatus()、syncOrderStatus() 方法）
+  - [x] 17.2 实现 HTTP 请求日志记录（写入 gm_api_logs，含请求/响应/耗时）
+  - [x] 17.3 实现供应商失败计数与告警阈值检测
   - 验证：API 调用记录写入 gm_api_logs；连续失败超阈值时触发告警
   - 需求：需求 15.1、15.3、15.5、15.6、15.7
 
-- [ ] 18. 队列任务
-  - [ ] 18.1 创建 `app/Jobs/ProcessApiOrder.php`（tries=3，timeout=60，失败时更新订单状态为 Failed）
-  - [ ] 18.2 创建 `app/Jobs/SyncApiOrderStatus.php`（批量查询 Processing 状态的 API 对接订单）
-  - [ ] 18.3 创建 `app/Jobs/SendNotification.php`（订单状态变更通知）
-  - [ ] 18.4 创建 `app/Jobs/SendSupplierAlertNotification.php`（供应商告警通知）
-  - [ ] 18.5 在 `routes/console.php` 注册定时任务（SyncApiOrderStatus 每 5 分钟执行）
+- [x] 18. 队列任务
+  - [x] 18.1 创建 `app/Jobs/ProcessApiOrder.php`（tries=3，timeout=60，失败时更新订单状态为 Failed）
+  - [x] 18.2 创建 `app/Jobs/SyncApiOrderStatus.php`（批量查询 Processing 状态的 API 对接订单）
+  - [x] 18.3 创建 `app/Jobs/SendNotification.php`（订单状态变更通知）
+  - [x] 18.4 创建 `app/Jobs/SendSupplierAlertNotification.php`（供应商告警通知）
+  - [x] 18.5 在 `routes/console.php` 注册定时任务（SyncApiOrderStatus 每 5 分钟执行）
   - 验证：ProcessApiOrder 失败后订单状态为 Failed；SyncApiOrderStatus 正确更新订单状态
   - 需求：需求 4.2、4.3、4.4、4.8、4.9、4.10
 
-- [ ] 19. BalanceService 实现
-  - [ ] 19.1 创建 `app/Services/BalanceService.php`（adjust()、freeze()、unfreeze() 方法，悲观锁 + 事务）
-  - [ ] 19.2 实现余额日志记录（每次调整写入 gm_balance_logs）
+- [x] 19. BalanceService 实现
+  - [x] 19.1 创建 `app/Services/BalanceService.php`（adjust()、freeze()、unfreeze() 方法，悲观锁 + 事务）
+  - [x] 19.2 实现余额日志记录（每次调整写入 gm_balance_logs）
   - 验证：并发调用 adjust() 不产生余额错误；余额不足时抛出 InsufficientBalanceException
   - 需求：需求 6.4、6.5
 
 
 ## 第九阶段：卡密系统
 
-- [ ] 20. CardKeyService 实现
-  - [ ] 20.1 创建 `app/Services/CardKeyService.php`（fulfillOrder()、batchImport() 方法）
-  - [ ] 20.2 实现 fulfillOrder() 悲观锁（SELECT ... FOR UPDATE），库存不足时触发退款
-  - [ ] 20.3 实现 batchImport() 去重逻辑（跳过重复项，返回导入数量和重复数量）
+- [x] 20. CardKeyService 实现
+  - [x] 20.1 创建 `app/Services/CardKeyService.php`（fulfillOrder()、batchImport() 方法）
+  - [x] 20.2 实现 fulfillOrder() 悲观锁（SELECT ... FOR UPDATE），库存不足时触发退款
+  - [x] 20.3 实现 batchImport() 去重逻辑（跳过重复项，返回导入数量和重复数量）
   - 验证：并发下单不超卖；重复导入幂等；库存不足时订单状态为 Failed 且余额退回
   - 需求：需求 9.2、9.3、9.4、9.7、4.5、4.6
 
 
 ## 第十阶段：用户中心
 
-- [ ] 21. 签到系统
-  - [ ] 21.1 创建 `app/Http/Controllers/Front/CheckinController.php`（store() 方法，每日唯一性检查）
-  - [ ] 21.2 实现签到奖励发放（调用 BalanceService，奖励金额来自 station.checkin_reward）
+- [x] 21. 签到系统
+  - [x] 21.1 创建 `app/Http/Controllers/Front/CheckinController.php`（store() 方法，每日唯一性检查）
+  - [x] 21.2 实现签到奖励发放（调用 BalanceService，奖励金额来自 station.checkin_reward）
   - 验证：同一用户同一天只能签到一次；签到后余额正确增加
   - 需求：需求 6.6、6.7
 
-- [ ] 22. 用户中心页面
-  - [ ] 22.1 创建 `app/Http/Controllers/Front/UserOrderController.php`（订单列表，支持状态筛选）
-  - [ ] 22.2 创建 `app/Http/Controllers/Front/UserBalanceController.php`（余额变动记录，分页）
-  - [ ] 22.3 创建 `app/Http/Controllers/Front/OrderController.php` show() 方法（订单详情，含卡密内容）
-  - [ ] 22.4 创建前台页面：`user/orders/index.tsx`、`user/balance/index.tsx`、`orders/show.tsx`
+- [x] 22. 用户中心页面
+  - [x] 22.1 创建 `app/Http/Controllers/Front/UserOrderController.php`（订单列表，支持状态筛选）
+  - [x] 22.2 创建 `app/Http/Controllers/Front/UserBalanceController.php`（余额变动记录，分页）
+  - [x] 22.3 创建 `app/Http/Controllers/Front/OrderController.php` show() 方法（订单详情，含卡密内容）
+  - [x] 22.4 创建前台页面：`user/orders/index.tsx`、`user/balance/index.tsx`、`orders/show.tsx`
   - 验证：订单列表支持状态筛选；卡密类订单详情展示卡密内容
   - 需求：需求 6.8、6.9、9.5
 
-- [ ] 23. 提现系统
-  - [ ] 23.1 创建 `app/Http/Controllers/Front/WithdrawalController.php`（store() 方法，冻结余额）
-  - [ ] 23.2 实现提现申请冻结逻辑（调用 BalanceService.freeze()）
-  - [ ] 23.3 创建前台提现页面 `resources/js/pages/front/user/withdraw.tsx`
+- [x] 23. 提现系统
+  - [x] 23.1 创建 `app/Http/Controllers/Front/WithdrawalController.php`（store() 方法，冻结余额）
+  - [x] 23.2 实现提现申请冻结逻辑（调用 BalanceService.freeze()）
+  - [x] 23.3 创建前台提现页面 `resources/js/pages/front/user/withdraw.tsx`
   - 验证：提现申请后余额冻结；申请被拒绝后余额解冻
   - 需求：需求 6.10、6.11、6.12
 
-- [ ] 24. 推广系统
-  - [ ] 24.1 创建 `app/Services/PromotionService.php`（calculateReward()、recordPromotion() 方法）
-  - [ ] 24.2 在 AfterPaymentSuccess 事件监听器中触发推广奖励计算
-  - [ ] 24.3 创建 `app/Http/Controllers/Front/PromotionController.php`（推广记录列表）
-  - [ ] 24.4 创建前台推广页面 `resources/js/pages/front/user/promotions/index.tsx`
+- [x] 24. 推广系统
+  - [x] 24.1 创建 `app/Services/PromotionService.php`（calculateReward()、recordPromotion() 方法）
+  - [x] 24.2 在 AfterPaymentSuccess 事件监听器中触发推广奖励计算
+  - [x] 24.3 创建 `app/Http/Controllers/Front/PromotionController.php`（推广记录列表）
+  - [x] 24.4 创建前台推广页面 `resources/js/pages/front/user/promotions/index.tsx`
   - 验证：推广奖励金额 = 订单金额 × promotion_rate；比例为 0 时不发放奖励但记录关系
   - 需求：需求 13.3、13.4、13.5、13.6、13.7
 

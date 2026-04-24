@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repositories;
+
+use App\Models\Station;
+use Illuminate\Support\Facades\Cache;
+
+final class StationRepository
+{
+    /**
+     * 缓存 TTL（秒）
+     */
+    private const CACHE_TTL = 300;
+
+    /**
+     * 根据域名查找分站，带缓存
+     */
+    public function findByDomain(string $domain): ?Station
+    {
+        $cacheKey = "station:domain:{$domain}";
+
+        $stationData = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($domain) {
+            return Station::where('domain', $domain)->first()?->toArray();
+        });
+
+        if ($stationData === null) {
+            return null;
+        }
+
+        // 从数组重建模型（避免缓存存储完整模型对象）
+        return Station::find($stationData['id']);
+    }
+
+    /**
+     * 获取主站（id=1）
+     */
+    public function findMainStation(): Station
+    {
+        return Cache::remember('station:main', self::CACHE_TTL, function () {
+            return Station::findOrFail(1);
+        });
+    }
+
+    /**
+     * 清除指定域名的缓存（修改分站配置时调用）
+     */
+    public function clearDomainCache(string $domain): void
+    {
+        Cache::forget("station:domain:{$domain}");
+    }
+
+    /**
+     * 清除主站缓存
+     */
+    public function clearMainStationCache(): void
+    {
+        Cache::forget('station:main');
+    }
+}
