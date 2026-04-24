@@ -21,11 +21,8 @@ final class PriceService
      */
     public function getStationPrice(Station $station, Product $product): string
     {
-        $cacheKey = "station_price:{$station->id}:{$product->id}";
-
-        return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($station, $product) {
-            return $this->calculatePrice($station, $product);
-        });
+        // 直接计算，不缓存（避免 Eloquent 对象序列化问题）
+        return $this->calculatePrice($station, $product);
     }
 
     /**

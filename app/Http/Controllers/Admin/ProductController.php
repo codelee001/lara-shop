@@ -31,7 +31,15 @@ final class ProductController extends Controller
                 'category'     => $p->category ? ['id' => $p->category->id, 'name' => $p->category->name] : null,
             ]);
 
-        return Inertia::render('admin/products/index', ['products' => $products]);
+        // 传递分类和供应商列表给前端表单
+        $categories = \App\Models\Category::orderBy('sort_order')->get(['id', 'name']);
+        $suppliers  = \App\Models\ApiSupplier::where('is_active', true)->get(['id', 'name']);
+
+        return Inertia::render('admin/products/index', [
+            'products'   => $products,
+            'categories' => $categories,
+            'suppliers'  => $suppliers,
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

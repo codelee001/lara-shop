@@ -15,22 +15,21 @@ final class StationRepository
     private const CACHE_TTL = 300;
 
     /**
-     * 根据域名查找分站，带缓存
+     * 根据域名查找分站，带缓存（缓存 ID，不缓存对象）
      */
     public function findByDomain(string $domain): ?Station
     {
         $cacheKey = "station:domain:{$domain}";
 
-        $stationData = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($domain) {
-            return Station::where('domain', $domain)->first()?->toArray();
+        $stationId = Cache::remember($cacheKey, self::CACHE_TTL, function () use ($domain) {
+            return Station::where('domain', $domain)->value('id');
         });
 
-        if ($stationData === null) {
+        if ($stationId === null) {
             return null;
         }
 
-        // 从数组重建模型（避免缓存存储完整模型对象）
-        return Station::find($stationData['id']);
+        return Station::find($stationId);
     }
 
     /**
@@ -38,9 +37,11 @@ final class StationRepository
      */
     public function findMainStation(): Station
     {
-        return Cache::remember('station:main', self::CACHE_TTL, function () {
-            return Station::findOrFail(1);
+        $stationId = Cache::remember('station:main:id', self::CACHE_TTL, function () {
+            return Station::orderBy('id')->value('id') ?? 1;
         });
+
+        return Station::findOrFail($stationId);
     }
 
     /**

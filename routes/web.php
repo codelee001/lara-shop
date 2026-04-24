@@ -56,7 +56,7 @@ Route::get('/api/callback/{channel}/return', [PaymentCallbackController::class, 
 // 认证相关（Fortify 注册页面入口）
 Route::inertia('/register', 'auth/register', [
     'canRegister' => Features::enabled(Features::registration()),
-])->name('register.page')->middleware('guest');
+])->name('register')->middleware('guest');
 
 // 已登录用户路由
 Route::middleware(['auth', 'verified'])->group(function () {

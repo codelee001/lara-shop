@@ -20,15 +20,12 @@ final class CategoryService
      */
     public function getActiveCategories(Station $station): Collection
     {
-        $cacheKey = "categories:station:{$station->id}";
-
-        return Cache::remember($cacheKey, self::CACHE_TTL, function () use ($station) {
-            return Category::where('station_id', $station->id)
-                ->where('is_active', true)
-                ->withCount(['activeProducts'])
-                ->orderBy('sort_order')
-                ->get();
-        });
+        // 不缓存 Eloquent Collection 对象（序列化问题），直接查询
+        return Category::where('station_id', $station->id)
+            ->where('is_active', true)
+            ->withCount(['activeProducts'])
+            ->orderBy('sort_order')
+            ->get();
     }
 
     /**
